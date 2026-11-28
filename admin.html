@@ -1,155 +1,477 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="bn">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>RsLive Go • Secure Admin</title>
-<meta name="theme-color" content="#080b12">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RsLive Go - Admin Panel</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800;900&family=Hind+Siliguri:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#080b12;--panel:#101722;--panel2:#151f2c;--line:#243244;--txt:#e8eef8;--muted:#8b9bb0;--accent:#28d7a0;--red:#ff647c;--blue:#70a7ff}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 80% -10%,#12283a 0,transparent 60%),var(--bg);color:var(--txt);font-family:Inter,'Hind Siliguri',sans-serif;font-size:13px}
-button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}
-#login{min-height:100dvh;display:grid;place-items:center;padding:18px}.loginbox{width:min(100%,380px);background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 20px 70px #0008}.brand{font-size:24px;font-weight:800;letter-spacing:-1px}.brand span{color:var(--accent)}.sub{color:var(--muted);font-size:11px;letter-spacing:2px;margin:4px 0 22px}.loginbox h2{font-size:17px;margin:0 0 6px}.loginbox p{color:var(--muted);margin:0 0 16px}
-input,textarea,select{width:100%;border:1px solid var(--line);border-radius:9px;background:#0b111b;color:var(--txt);padding:10px 11px;outline:none}input:focus,textarea:focus,select:focus{border-color:var(--accent)}textarea{min-height:76px;resize:vertical}
-.btn{border:0;border-radius:9px;padding:10px 13px;background:var(--accent);color:#03140e;font-weight:800}.btn.secondary{background:#1a293a;color:var(--txt);border:1px solid var(--line)}.btn.danger{background:#351a27;color:#ff9bad;border:1px solid #613044}.btn.small{padding:7px 9px;font-size:11px}
-#app{display:none;min-height:100dvh}.shell{display:grid;grid-template-columns:218px minmax(0,1fr);max-width:1400px;margin:auto;min-height:100dvh}.side{padding:20px 12px;border-right:1px solid var(--line);background:#0a1019;position:sticky;top:0;height:100dvh}.side .brand{padding:0 10px 20px}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:var(--muted);text-align:left;padding:10px;border-radius:9px}.nav button.active,.nav button:hover{background:#142438;color:var(--accent)}.sidefoot{position:absolute;bottom:16px;left:12px;right:12px}
-main{padding:20px;min-width:0}.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}.top h1{font-size:19px;margin:0}.top p{color:var(--muted);font-size:11px;margin:3px 0}.top .right{margin-left:auto;display:flex;gap:7px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}.stat,.card{background:linear-gradient(145deg,#111b28,#0e1621);border:1px solid var(--line);border-radius:12px;padding:13px}.stat b{font-size:21px;display:block}.stat span{font-size:11px;color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.card h2{font-size:14px;margin:0 0 3px}.desc{font-size:11px;color:var(--muted);margin:0 0 12px}.field{margin:9px 0}.field label{display:block;color:var(--muted);font-size:11px;margin:0 0 5px}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.list{display:grid;gap:7px;margin-top:9px}.item{display:flex;align-items:center;gap:8px;padding:9px;background:#0b121c;border:1px solid #1c2a3b;border-radius:9px;min-width:0}.item .info{min-width:0;flex:1}.item b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.item small{color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}.pill{font-size:10px;border-radius:99px;padding:3px 7px;background:#17382f;color:#76eac0}.tab{display:none}.tab.active{display:block}.status{font-size:11px;color:var(--muted);margin-left:8px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.mobilebar{display:none}
-@media(max-width:760px){.shell{display:block}.side{display:none}main{padding:14px 11px 84px}.grid{grid-template-columns:1fr}.stats{gap:7px}.stat{padding:10px}.stat b{font-size:18px}.top h1{font-size:17px}.mobilebar{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#0b121c;border-top:1px solid var(--line);padding:6px 5px calc(6px + env(safe-area-inset-bottom));gap:4px}.mobilebar button{flex:1;border:0;background:transparent;color:var(--muted);font-size:10px;padding:7px 2px;border-radius:8px}.mobilebar button.active{background:#142438;color:var(--accent)}}
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#172638;border:1px solid #344a62;color:#fff;padding:10px 14px;border-radius:9px;z-index:20;display:none;max-width:90%;font-size:12px}
-</style></head>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#1E1E24;--card:#2E2E36;--card2:#34343C;--border:#3A3A44;--yellow:#FFC107;--text:#fff;--dim:#9a9ab5;--green:#B8FFC9;--red:#ff6b6b;--blue:#6db3ff}
+body{background:var(--bg);color:var(--text);font-family:'Poppins','Hind	Siliguri',sans-serif;min-height:100vh}
+button,input,textarea,select{font-family:inherit}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:#444;border-radius:99px}
+#login{position:fixed;inset:0;background:#0f0f13;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px}
+#login .box{background:#2E2E36;border:1px solid #444;border-radius:20px;padding:28px 22px;width:100%;max-width:380px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+#login .logo{font-size:32px;font-weight:900;line-height:1} #login .logo i{font-style:normal;color:var(--yellow)}
+#login .tag{font-size:10px;letter-spacing:3px;color:var(--dim);font-weight:700;margin:6px 0 18px}
+#login h2{font-size:18px;margin-bottom:4px} #login p{font-size:12px;color:var(--dim);margin-bottom:16px}
+#login input{width:100%;padding:14px;border-radius:12px;border:1px solid #444;background:#34343C;color:#fff;font-size:14px;outline:none;margin-bottom:10px}
+#login input:focus{border-color:var(--yellow)}
+#login .btn{width:100%;padding:14px;border:0;border-radius:12px;background:var(--yellow);color:#000;font-weight:800;font-size:15px;cursor:pointer}
+.admin{display:flex;min-height:100vh}
+.sidebar{width:260px;flex-shrink:0;background:#16161C;border-right:1px solid #2A2A32;padding:18px 14px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;overflow-y:auto;z-index:200;transition:.3s}
+.sidebar .logo{font-size:24px;font-weight:900;line-height:1;padding:4px 8px 12px} .sidebar .logo i{font-style:normal;color:var(--yellow)}
+.sidebar .logo small{display:block;font-size:9px;letter-spacing:2.5px;color:var(--dim);font-weight:700;margin-top:5px}
+.sidebar .menu-label{font-size:10px;letter-spacing:2px;color:var(--dim);font-weight:700;padding:16px 8px 6px}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 12px;border:0;border-radius:11px;background:transparent;color:#C8CBD6;font-size:14px;font-weight:600;cursor:pointer;text-align:left}
+.nav-btn .ico{width:32px;height:32px;min-width:32px;border-radius:9px;background:#2E2E36;display:flex;align-items:center;justify-content:center;font-size:16px}
+.nav-btn:hover{background:#2E2E36;color:#fff}
+.nav-btn.active{background:var(--yellow);color:#000}
+.nav-btn.active .ico{background:rgba(0,0,0,.18)}
+.nav-btn .badge{margin-left:auto;background:#FF3B30;color:#fff;font-size:10px;font-weight:800;min-width:18px;height:18px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.nav-btn.active .badge{background:#000;color:#fff}
+.sidebar .foot{margin-top:auto;padding-top:16px;border-top:1px solid #2A2A32}
+.sidebar .user{display:flex;align-items:center;gap:10px;padding:8px}
+.sidebar .user .av{width:38px;height:38px;border-radius:50%;background:var(--yellow);color:#000;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:16px}
+.sidebar .user b{font-size:13px;display:block} .sidebar .user span{font-size:11px;color:var(--green)}
+.main{flex:1;min-width:0;padding:18px 20px 110px;max-width:1200px;margin:0 auto;width:100%}
+.topbar{display:flex;align-items:center;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+.ham{display:none;width:44px;height:44px;border-radius:12px;border:1px solid #444;background:#2E2E36;color:#fff;font-size:20px;cursor:pointer;align-items:center;justify-content:center}
+.topbar h1{font-size:22px;font-weight:900} .topbar h1 span{color:var(--yellow)}
+.topbar p{font-size:12px;color:var(--dim)}
+.topbar .actions{margin-left:auto;display:flex;gap:8px}
+.btn{padding:11px 18px;border:0;border-radius:11px;background:var(--yellow);color:#000;font-weight:800;font-size:13px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;justify-content:center}
+.btn:active{transform:scale(.97)} .btn2{background:#34343C;color:#fff;border:1px solid #444} .btn-red{background:#3a1a1a;color:#ff6b6b} .btn-green{background:#1a3a1a;color:var(--green)} .btn-block{width:100%;padding:13px}
+.sync{position:fixed;top:0;left:0;right:0;background:var(--yellow);color:#000;text-align:center;font-size:12px;font-weight:800;padding:8px;z-index:9999;display:none}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e1e2e;border:1px solid #444;padding:11px 20px;border-radius:99px;font-size:13px;font-weight:700;z-index:9999;display:none;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;gap:12px;align-items:center}
+.stat .ico{width:44px;height:44px;min-width:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px}
+.stat b{font-size:22px;display:block;line-height:1} .stat span{font-size:11px;color:var(--dim)}
+.stat small{font-size:10px;color:var(--green);font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin-bottom:12px}
+.card h2{font-size:15px;display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.card .desc{font-size:11px;color:var(--dim);margin-bottom:12px}
+.card h2 .tag{margin-left:auto;font-size:10px;background:#34343C;padding:4px 8px;border-radius:99px;color:var(--dim)}
+label{font-size:11px;letter-spacing:1px;color:var(--dim);font-weight:700;display:block;margin:12px 0 5px}
+input,textarea,select{width:100%;padding:12px 13px;border-radius:11px;border:1px solid #444;background:#34343C;color:#fff;font-size:14px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--yellow)}
+textarea{min-height:70px;resize:vertical}
+.row{display:flex;gap:8px} .row>*{flex:1}
+.toggle{display:flex;justify-content:space-between;align-items:center;background:#34343C;border-radius:11px;padding:12px 13px;margin-top:8px;gap:10px}
+.toggle b{font-size:14px} .toggle small{display:block;font-size:11px;color:var(--dim);font-weight:500;margin-top:1px}
+.sw{width:46px;height:26px;min-width:46px;border-radius:99px;border:1.5px solid #6e6e7a;position:relative;cursor:pointer;background:transparent;flex-shrink:0}
+.sw:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#8e8e9a;transition:.2s}
+.sw.on{border-color:var(--yellow);background:#2a2410} .sw.on:after{left:22px;background:var(--yellow)}
+.item{background:#34343C;border-radius:11px;padding:11px 12px;margin-top:8px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.item .thumb{width:36px;height:36px;border-radius:8px;background:#fff;padding:3px;object-fit:contain;flex-shrink:0}
+.item b{flex:1;min-width:140px;font-size:13px;white-space:normal;word-break:break-word;line-height:1.4}
+.item small{display:block;font-size:11px;color:var(--dim);font-weight:500;word-break:break-all;white-space:normal}
+.item button{border:0;padding:7px 11px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer;flex-shrink:0}
+.item .edit{background:#1e3a5f;color:#6db3ff} .item .del{background:#3a1a1a;color:#ff6b6b} .item .view{background:var(--yellow);color:#000}
+.color-row{display:flex;gap:8px;margin-top:8px} .color-opt{flex:1;height:38px;border-radius:10px;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;color:#000}
+.color-opt.sel{border-color:#fff;transform:scale(1.03)}
+.tab{display:none} .tab.active{display:block;animation:fade .2s} @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.empty{padding:22px;text-align:center;color:var(--dim);font-size:12px}
+.preview{border-radius:12px;overflow:hidden;border:1px solid #444;margin-top:10px}
+.preview .p-head{background:#1E1E24;padding:12px 14px;display:flex;align-items:center;gap:8px}
+.preview .p-head b{font-size:16px} .preview .p-head b i{font-style:normal;color:var(--yellow)}
+.preview .p-body{padding:12px;background:#2E2E36;font-size:12px;color:var(--dim)}
+.match-badge{font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;flex-shrink:0}
+.match-badge.live{background:#3a1a1a;color:#ff8fa0;border:1px solid #5a2a2a}
+.match-badge.upcoming{background:#2a2a1a;color:#e8b26a;border:1px solid #4a3a1a}
+.match-badge.expired{background:#222;color:#888;border:1px solid #333}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:150;display:none}
+.server-box{background:#26262e;border:1px dashed #555;border-radius:12px;padding:10px;margin-top:8px}
+.server-row{display:flex;gap:8px;margin-bottom:8px} .server-row input{flex:1}
+.server-row .sname{max-width:110px}
+.server-row .sdel{background:#3a1a1a;color:#ff6b6b;border:0;border-radius:10px;padding:0 12px;font-weight:800;cursor:pointer}
+.filter-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.filter-row button{border:1px solid #444;background:#34343C;color:#fff;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:800;cursor:pointer}
+.filter-row button.on{background:var(--yellow);color:#000;border-color:var(--yellow)}
+@media(max-width:900px){
+  .ham{display:flex}
+  .sidebar{position:fixed;left:-280px;top:0;bottom:0;height:100dvh;box-shadow:20px 0 60px rgba(0,0,0,.6)}
+  .sidebar.open{left:0}
+  .overlay.show{display:block}
+  .main{padding:14px 12px 30px}
+  .stats{grid-template-columns:1fr 1fr}
+  .grid2{grid-template-columns:1fr}
+  .topbar h1{font-size:19px}
+}
+</style>
+</head>
 <body>
-<section id="login"><div class="loginbox"><div class="brand">RsLive <span>Go</span></div><div class="sub">SECURE ADMIN • CLOUDFLARE + GITHUB</div><h2>Admin Login</h2><p>আপনার Worker-এ সেট করা Admin Password দিন</p><input id="password" type="password" placeholder="Admin password" autocomplete="current-password"><div class="actions"><button class="btn" style="width:100%" id="loginBtn">Login →</button></div><div class="hint" style="margin-top:12px">GitHub Token এই পেজে রাখা হবে না। এটি Cloudflare Worker Secret-এ থাকবে।</div></div></section>
-<div id="app"><div class="shell"><aside class="side"><div class="brand">RsLive <span>Go</span><div class="sub">ADMIN CONTROL</div></div><div class="nav" id="sideNav"><button class="active" data-tab="dashboard">▦ Dashboard</button><button data-tab="website">◎ Website Settings</button><button data-tab="playlists">▤ Playlists</button><button data-tab="matches">🏏 Matches</button><button data-tab="notifications">♧ Notifications</button><button data-tab="security">⚙ Security</button></div><div class="sidefoot"><button class="btn secondary" style="width:100%" id="logoutBtn">Logout</button><p class="hint">Repository: rsbd80/RsLive-Go<br>Branch: main</p></div></aside>
-<main><header class="top"><div><h1 id="pageTitle">Dashboard</h1><p>Secure GitHub publishing • RsLive Go</p></div><div class="right"><button class="btn secondary small" id="refreshBtn">↻ Refresh</button><span class="status" id="syncStatus">Not connected</span></div></header>
-<section class="tab active" id="tab-dashboard"><div class="stats"><div class="stat"><b id="matchStat">—</b><span>Matches</span></div><div class="stat"><b id="playlistStat">—</b><span>Playlists</span></div><div class="stat"><b id="notiStat">—</b><span>Notifications</span></div></div><div class="card"><h2>System Status</h2><p class="desc">GitHub repository এবং Cloudflare Worker সংযোগ</p><div id="systemInfo" class="hint">Login করার পর ডেটা লোড হবে।</div><div class="actions"><button class="btn" onclick="showTab('matches')">+ Add Match</button><button class="btn secondary" onclick="showTab('website')">Website Settings</button></div></div></section>
-<section class="tab" id="tab-website"><div class="grid"><div class="card"><h2>Website Settings</h2><p class="desc">সাইটের সাধারণ তথ্য</p>
-<div class="field"><label>Site Name</label><input id="siteName"></div><div class="field"><label>Tagline</label><input id="tagline"></div><div class="field"><label>Telegram URL</label><input id="telegram"></div><div class="field"><label>Search Placeholder</label><input id="searchPh"></div><div class="field"><label>Proxy URL (optional)</label><input id="proxyUrl"></div><div class="field"><label>Theme Color</label><input id="themeColor" placeholder="#FFC107"></div><div class="actions"><button class="btn" id="saveConfig">Save & Publish</button></div></div>
-<div class="card"><h2>Notice & Featured</h2><p class="desc">সাইটে দেখানোর নোটিশ ও Featured Live</p><div class="field"><label>Notice Text</label><textarea id="notice"></textarea></div><div class="row"><div class="field"><label>Show Notice</label><select id="showNotice"><option value="false">OFF</option><option value="true">ON</option></select></div><div class="field"><label>Show Featured</label><select id="showFeat"><option value="false">OFF</option><option value="true">ON</option></select></div></div><div class="field"><label>Featured Name</label><input id="featName"></div><div class="field"><label>Featured Stream URL</label><input id="featUrl"></div><div class="actions"><button class="btn" id="saveNotice">Save Notice / Featured</button></div></div></div></section>
-<section class="tab" id="tab-playlists"><div class="grid"><div class="card"><h2>Add Playlist</h2><p class="desc">M3U playlist URL</p><div class="field"><label>Playlist Name</label><input id="plName"></div><div class="field"><label>M3U URL</label><input id="plUrl"></div><div class="field"><label>Use Proxy</label><select id="plProxy"><option value="false">No</option><option value="true">Yes</option></select></div><button class="btn" id="addPlaylist">Add Playlist</button></div><div class="card"><h2>Saved Playlists</h2><div class="list" id="playlistList"></div></div></div></section>
-<section class="tab" id="tab-matches"><div class="grid"><div class="card"><h2 id="matchFormTitle">Add Match</h2><p class="desc">প্রতিটি ম্যাচ আলাদা JSON ফাইলে সংরক্ষণ হবে</p><input id="editPath" type="hidden">
-<div class="row"><div class="field"><label>Team A</label><input id="teamA"></div><div class="field"><label>Team B</label><input id="teamB"></div></div>
-<div class="row"><div class="field"><label>Team A Logo URL</label><input id="logoA"></div><div class="field"><label>Team B Logo URL</label><input id="logoB"></div></div>
-<div class="field"><label>Match Type / Tournament</label><input id="matchType" placeholder="Cricket | Test Match"></div>
-<div class="row"><div class="field"><label>Category</label><input id="category" value="Cricket"></div><div class="field"><label>Status</label><select id="matchStatus"><option value="upcoming">Upcoming</option><option value="live">Live</option><option value="ended">Ended</option></select></div></div>
-<div class="row"><div class="field"><label>Start Time (Bangladesh)</label><input id="startTime" type="datetime-local"></div><div class="field"><label>End Time (Bangladesh)</label><input id="endTime" type="datetime-local"></div></div>
-<div class="field"><label>Main Stream URL</label><input id="streamUrl" placeholder="https://...m3u8"></div>
-<div class="field"><label>Additional Streams (one URL per line, optional)</label><textarea id="extraStreams" placeholder="https://..."></textarea></div>
-<div class="actions"><button class="btn" id="saveMatch">Publish Match</button><button class="btn secondary" id="resetMatch">Clear</button></div>
-</div><div class="card"><h2>Matches <span class="pill" id="matchCount">0</span></h2><div class="list" id="matchList"></div></div></div></section>
-<section class="tab" id="tab-notifications"><div class="grid"><div class="card"><h2>Send Notification</h2><div class="field"><label>Title</label><input id="notiTitle"></div><div class="field"><label>Message</label><textarea id="notiMessage"></textarea></div><div class="field"><label>Link (optional)</label><input id="notiLink"></div><button class="btn" id="sendNoti">Publish Notification</button></div><div class="card"><h2>Notifications</h2><div class="list" id="notiList"></div></div></div></section>
-<section class="tab" id="tab-security"><div class="card"><h2>Security & Deployment</h2><p class="desc">GitHub Token কখনো Admin Panel-এ লিখবেন না।</p><div class="hint">Worker Secrets: GITHUB_TOKEN, ADMIN_PASSWORD, SESSION_SECRET<br>Worker Variables: GITHUB_OWNER=rsbd80, GITHUB_REPO=RsLive-Go, GITHUB_BRANCH=main, ALLOWED_ORIGIN=https://rslivego.pages.dev<br><br>Admin login session এই ব্রাউজারের sessionStorage-এ থাকে এবং ৮ ঘণ্টা পর মেয়াদ শেষ হয়। GitHub Token কেবল Worker থেকে GitHub API-তে পাঠানো হয়।</div><div class="actions"><button class="btn danger" id="logoutBtn2">Logout</button></div></div></section>
-</main></div><nav class="mobilebar" id="mobileNav"><button class="active" data-tab="dashboard">▦<br>Home</button><button data-tab="website">◎<br>Site</button><button data-tab="playlists">▤<br>Playlist</button><button data-tab="matches">🏏<br>Match</button><button data-tab="notifications">♧<br>Noti</button></nav></div><div id="toast"></div>
+<div class="sync" id="syncBar">☁️ GitHub এ আপলোড হচ্ছে...</div>
+<div class="overlay" id="overlay" onclick="toggleSidebar(false)"></div>
+<div id="login"><div class="box">
+<div class="logo">RsLive <i>Go</i></div><div class="tag">ADMIN PANEL • GITHUB CLOUD</div>
+<h2>Welcome Back, Admin 👋</h2><p>Login করে পুরো ওয়েবসাইট কন্ট্রোল করো</p>
+<input id="passInput" type="password" placeholder="Admin Password">
+<button class="btn" onclick="doLogin()">Login →</button>
+</div></div>
+<div class="admin">
+<aside class="sidebar" id="sidebar">
+<div class="logo">RsLive <i>Go</i><small>ADMIN PANEL • v67 FINAL</small></div>
+<div class="menu-label">MAIN MENU</div>
+<button class="nav-btn active" data-tab="dashboard" onclick="showTab('dashboard',this)"><span class="ico">📊</span>Dashboard</button>
+<button class="nav-btn" data-tab="general" onclick="showTab('general',this)"><span class="ico">🌐</span>Website</button>
+<button class="nav-btn" data-tab="appearance" onclick="showTab('appearance',this)"><span class="ico">🎨</span>Appearance</button>
+<button class="nav-btn" data-tab="playlist" onclick="showTab('playlist',this)"><span class="ico">📺</span>Playlists <span class="badge" id="badgePl">0</span></button>
+<button class="nav-btn" data-tab="match" onclick="showTab('match',this)"><span class="ico">🏏</span>Matches <span class="badge" id="badgeMatch">0</span></button>
+<button class="nav-btn" data-tab="notice" onclick="showTab('notice',this)"><span class="ico">📢</span>Notice Bar</button>
+<button class="nav-btn" data-tab="noti" onclick="showTab('noti',this)"><span class="ico">🔔</span>Notifications <span class="badge" id="badgeNoti">0</span></button>
+<button class="nav-btn" data-tab="reports" onclick="showTab('reports',this)"><span class="ico">🚨</span>Reports <span class="badge" id="badgeReport">0</span></button>
+<div class="menu-label">SYSTEM</div>
+<button class="nav-btn" data-tab="featured" onclick="showTab('featured',this)"><span class="ico">⭐</span>Featured Live</button>
+<button class="nav-btn" data-tab="github" onclick="showTab('github',this)"><span class="ico">🔑</span>GitHub Setup</button>
+<button class="nav-btn" data-tab="settings" onclick="showTab('settings',this)"><span class="ico">⚙️</span>Settings & Security</button>
+<div class="foot">
+<div class="user"><div class="av">A</div><div><b>Admin</b><span>● Online - GitHub Connected</span></div></div>
+<button class="nav-btn" onclick="window.open('index.html','_blank')"><span class="ico">🏠</span>View Website</button>
+<button class="nav-btn" style="color:#ff6b6b" onclick="logout()"><span class="ico">🚪</span>Logout</button>
+</div>
+</aside>
+<main class="main">
+<div class="topbar"><button class="ham" onclick="toggleSidebar()">☰</button><div><h1>RsLive <span>Go</span> Admin</h1><p id="topSub">সবকিছু এক জায়গা থেকে কন্ট্রোল করো • GitHub Cloud</p></div><div class="actions"><button class="btn btn2" onclick="loadFromGitHub()">↻ Refresh</button><button class="btn" onclick="pushToGitHub('Manual sync')">☁️ Publish All</button></div></div>
+
+<div class="tab active" id="tab-dashboard">
+<div class="stats">
+<div class="stat"><div class="ico" style="background:#2a2410">📺</div><div><b id="stPl">0</b><span>Playlists</span><br><small>Active</small></div></div>
+<div class="stat"><div class="ico" style="background:#1a3a1a">🏏</div><div><b id="stMatch">0</b><span>Matches</span><br><small>Live & Upcoming</small></div></div>
+<div class="stat"><div class="ico" style="background:#1e3a5f">🔔</div><div><b id="stNoti">0</b><span>Notifications</span><br><small>Sent to all</small></div></div>
+<div class="stat"><div class="ico" style="background:#3a1a1a">📢</div><div><b id="stNotice">OFF</b><span>Notice Bar</span><br><small id="stNoticeSub">Hidden</small></div></div>
+</div>
+<div class="card"><h2>⚡ Quick Actions</h2><p class="desc">এক ক্লিকে সবচেয়ে বেশি ব্যবহৃত কাজ</p>
+<button class="btn btn-block" style="margin-bottom:8px" onclick="showTab('match',document.querySelector('[data-tab=match]'))">🏏 + New Match Add করো / Edit করো</button>
+<button class="btn btn-block btn2" style="margin-bottom:8px" onclick="showTab('noti',document.querySelector('[data-tab=noti]'))">🔔 Notification পাঠাও</button>
+<button class="btn btn-block btn2" onclick="showTab('notice',document.querySelector('[data-tab=notice]'))">📢 Notice Bar ON করো</button>
+<button class="btn btn-block btn2" style="margin-top:8px" onclick="showTab('reports',document.querySelector('[data-tab=reports]'))">🚨 Reports দেখো</button>
+</div>
+<div class="card"><h2>📋 Recent Activity</h2><p class="desc" id="recentDesc">সব Match / Notification - এখান থেকেই Edit / Delete করতে পারবা</p><div id="recentList"></div></div>
+</div>
+
+<div class="tab" id="tab-github">
+<div class="grid2">
+<div class="card"><h2>🔑 GitHub Setup <span class="tag">১ বারই</span></h2><p class="desc">Token শুধু তোমার ব্রাউজারে থাকবে • Auto Connected to rsbd80/RsLive-Go</p>
+<label>GitHub Token (ghp_...)</label><input id="ghToken" type="password" placeholder="ghp_xxxxxxxxxxxx">
+<div class="row"><div><label>Owner</label><input id="ghOwner" placeholder="rsbd80"></div><div><label>Repo</label><input id="ghRepo" placeholder="RsLive-Go"></div></div>
+<div class="row"><div><label>Branch</label><input id="ghBranch" value="main"></div><div><label>File Path</label><input id="ghPath" value="data/config.json"></div></div>
+<button class="btn btn-block" onclick="saveKeys()">🔑 Save & Load from GitHub</button>
+</div>
+<div class="card"><h2>☁️ Connection Status</h2><p class="desc">GitHub Connect হইছে কিনা চেক করো</p>
+<div class="item"><b>Repo</b><small>rsbd80 / RsLive-Go</small></div>
+<div class="item"><b>Branch</b><small>main • data/config.json</small></div>
+<button class="btn btn-block btn2" style="margin-top:10px" onclick="loadFromGitHub()">↻ GitHub থেকে Reload করো</button>
+<button class="btn btn-block" style="margin-top:8px" onclick="pushToGitHub('Manual sync')">☁️ Publish All</button>
+</div>
+</div>
+</div>
+
+<div class="tab" id="tab-general">
+<div class="grid2">
+<div class="card"><h2>🌐 Website Settings</h2><p class="desc">সাইটের নাম, লিংক, সার্চ - সব সবার ফোনে যাবে</p>
+<label>Site Name</label><input id="siteName">
+<label>Tagline</label><input id="tagline">
+<label>Telegram Link</label><input id="telegram">
+<label>Search Placeholder</label><input id="searchPh">
+<label>Proxy URL (খালি রাখলে Auto)</label><input id="proxyUrl">
+<button class="btn btn-block" onclick="saveGeneral()">💾 Save & Publish ☁️</button>
+</div>
+<div class="card"><h2>⚙️ Modes - সবার জন্য</h2><p class="desc">Events OFF করলে Home দেখাবে</p>
+<div class="toggle"><div><b>Events Mode</b><small>Live & Upcoming Matches দেখাবে</small></div><button class="sw on" id="swEvents" onclick="this.classList.toggle('on')"></button></div>
+<div class="toggle"><div><b>TV Mode</b><small>List View - TV এর মতো</small></div><button class="sw" id="swTv" onclick="this.classList.toggle('on')"></button></div>
+<div class="toggle"><div><b>Auto Quality</b><small>নেট স্লো হলে Auto Low হবে</small></div><button class="sw on" id="swAutoQ" onclick="this.classList.toggle('on')"></button></div>
+<div class="toggle"><div><b>Telegram Popup</b><small>নতুন ইউজারকে Telegram Join দেখাবে</small></div><button class="sw on" id="swTelePop" onclick="this.classList.toggle('on')"></button></div>
+<button class="btn btn-block" onclick="saveModes()">💾 Save Modes ☁️</button>
+<div class="preview"><div class="p-head"><b id="previewName">RsLive <i>Go</i></b></div><div class="p-body" id="previewTag">LIVE TV • BANGLADESH<br><br>👆 উপরে লাইভ প্রিভিউ দেখো</div></div>
+</div>
+</div>
+</div>
+
+<div class="tab" id="tab-appearance">
+<div class="grid2">
+<div class="card"><h2>🎨 Theme Color</h2><p class="desc">ওয়েবসাইটের মেইন কালার বদলাও</p>
+<label>Primary Color</label>
+<div class="color-row">
+<div class="color-opt sel" style="background:#FFC107" onclick="pickColor(this,'#FFC107')">Yellow</div>
+<div class="color-opt" style="background:#FF3B30;color:#fff" onclick="pickColor(this,'#FF3B30')">Red</div>
+<div class="color-opt" style="background:#00D26A" onclick="pickColor(this,'#00D26A')">Green</div>
+<div class="color-opt" style="background:#4A90FF;color:#fff" onclick="pickColor(this,'#4A90FF')">Blue</div>
+</div>
+<label>Custom Color Code</label><input id="customColor" placeholder="#FFC107">
+<button class="btn btn-block" onclick="saveAppearance()">🎨 Save Theme ☁️</button>
+</div>
+<div class="card"><h2>🖼️ Logo & About</h2><p class="desc">About পেজের লোগো</p>
+<label>Logo URL</label><input id="logoUrl" placeholder="https://.../logo.png">
+<label>About Text</label><textarea id="aboutText" placeholder="Thanks for using RsLive Go..."></textarea>
+<label>Footer Text</label><input id="footerText" placeholder="© 2026 RsLive Go. All rights reserved.">
+<button class="btn btn-block" onclick="saveAppearance()">💾 Save Appearance ☁️</button>
+</div>
+</div>
+</div>
+
+<div class="tab" id="tab-playlist">
+<div class="grid2">
+<div class="card"><h2>📺 Add / Edit Playlist</h2><p class="desc" id="plFormTitle">M3U লিংক দিলেই সবার ফোনে চ্যানেল চলে যাবে • Edit করলে উপরে ডাটা আসবে</p>
+<label>Playlist Name</label><input id="plName" placeholder="Ex: T Sports HD">
+<label>M3U URL</label><input id="plUrl" placeholder="https://.../playlist.m3u">
+<label><input type="checkbox" id="plProxy" style="width:auto"> Use Proxy (ব্লক হলে ON করো)</label>
+<button class="btn btn-block" id="addPlBtn" onclick="addPlaylist()">+ Add & Publish ☁️</button>
+<button class="btn btn-block btn2" id="cancelPlBtn" onclick="cancelEditPl()" style="display:none;margin-top:8px">✕ Cancel Edit</button>
+</div>
+<div class="card"><h2>📋 All Playlists <span class="tag" id="plCount">0</span></h2><p class="desc">Edit / Delete করলে সবার ফোনে আপডেট হবে</p><div id="plList"></div></div>
+</div>
+</div>
+
+<div class="tab" id="tab-match">
+<div class="grid2">
+<div class="card"><h2>🏏 Add / Edit Match</h2><p class="desc" id="matchFormTitle">নতুন Match দিলে সবার Events ট্যাবে দেখাবে • Live / Upcoming যেকোনো ম্যাচ Edit করা যাবে</p>
+<div class="filter-row">
+<button class="on" id="fAll" onclick="setMatchFilter('all',this)">All</button>
+<button id="fLive" onclick="setMatchFilter('live',this)">🔴 Live</button>
+<button id="fUp" onclick="setMatchFilter('upcoming',this)">🕐 Upcoming</button>
+<button id="fExp" onclick="setMatchFilter('expired',this)">Expired</button>
+</div>
+<input id="matchSearch" oninput="renderMatch()" placeholder="🔍 Search match..." style="margin-bottom:2px">
+<div class="row"><div><label>Team A</label><input id="mTeamA" placeholder="Bangladesh"></div><div><label>Team B</label><input id="mTeamB" placeholder="India"></div></div>
+<div class="row"><div><label>Team A Logo</label><input id="mLogoA" placeholder="https://.../ban.png"></div><div><label>Team B Logo</label><input id="mLogoB" placeholder="https://.../ind.png"></div></div>
+<label>Category / Type</label><input id="mType" placeholder="Cricket | Asia Cup">
+<label>Start Time</label><input id="mStart" type="datetime-local">
+<label>End Time - না দিলে অটো Start + 2 ঘণ্টা</label><input id="mEnd" type="datetime-local">
+<label>🔗 Stream Servers - যত ইচ্ছা Add করো (User Server বেছে দেখবে)</label>
+<div class="server-box" id="serverBox"></div>
+<button class="btn btn2 btn-block" style="margin-top:8px" onclick="addServerRow()">+ Add Server</button>
+<button class="btn btn-block" id="addMatchBtn" onclick="addMatch()">+ Add Match to All ☁️</button>
+<button class="btn btn-block btn2" id="cancelEditBtn" onclick="cancelEditMatch()" style="display:none;margin-top:8px">✕ Cancel Edit</button>
+<div style="display:flex;gap:8px;margin-top:10px"><button class="btn btn2" style="flex:1" onclick="quickAddToday()">⚡ Today 4 PM</button><button class="btn btn2" style="flex:1" onclick="quickAddTomorrow()">📅 Tomorrow 4 PM</button></div>
+</div>
+<div class="card"><h2>📋 All Matches <span class="tag" id="matchCount">0</span></h2><p class="desc">প্রতিটা ম্যাচে Edit / Copy / Live / +2H / Delete আছে • Unlimited</p><div id="matchList"></div></div>
+</div>
+</div>
+
+<div class="tab" id="tab-notice">
+<div class="grid2">
+<div class="card"><h2>📢 Notice Bar</h2><p class="desc">সবার ফোনের উপরে সাদা বার দেখাবে</p>
+<div class="toggle"><div><b>Show Notice</b><small>ON করলে সবার ফোনে দেখাবে</small></div><button class="sw" id="swNotice" onclick="this.classList.toggle('on')"></button></div>
+<label>Notice Text</label><textarea id="noticeText" placeholder="আজ রাত ৮টায় বাংলাদেশ বনাম ভারত ম্যাচ লাইভ!"></textarea>
+<button class="btn btn-block" onclick="saveNotice()">📢 Publish Notice ☁️</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="clearNotice()">Clear Notice</button>
+</div>
+<div class="card"><h2>👀 Live Preview</h2><p class="desc">ইউজার যেমন দেখবে</p>
+<div class="preview"><div style="background:#fff;color:#000;font-size:12px;font-weight:700;padding:8px;text-align:center" id="noticePreview">Notice OFF - কিছু দেখাবে না</div><div class="p-body">উপরে Notice এর প্রিভিউ<br>টেক্সট লিখলেই এখানে দেখবে</div></div>
+</div>
+</div>
+</div>
+
+<div class="tab" id="tab-noti">
+<div class="grid2">
+<div class="card"><h2>🔔 Send Notification to All</h2><p class="desc">সবার ফোনে বেল আইকনে যাবে</p>
+<label>Title</label><input id="notiTitle" placeholder="Live Match Started!">
+<label>Message</label><textarea id="notiMsg" placeholder="বাংলাদেশ বনাম ভারত এখন লাইভ"></textarea>
+<label>Link (Optional)</label><input id="notiLink" placeholder="https://...">
+<button class="btn btn-block" onclick="sendNoti()">📤 Send to All Users ☁️</button>
+</div>
+<div class="card"><h2>📋 All Notifications</h2><div id="notiList"></div></div>
+</div>
+</div>
+
+<div class="tab" id="tab-reports">
+<div class="grid2">
+<div class="card"><h2>🚨 User Reports</h2><p class="desc">ইউজাররা যেই চ্যানেল / ম্যাচ নষ্ট রিপোর্ট করছে - এখানে আসবে</p>
+<button class="btn btn-block btn2" onclick="loadFromGitHub()">↻ Refresh Reports</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="clearReports()">🗑 All Reports Clear করো</button>
+</div>
+<div class="card"><h2>📋 All Reports <span class="tag" id="reportCount">0</span></h2><div id="reportList"></div></div>
+</div>
+</div>
+
+<div class="tab" id="tab-featured">
+<div class="grid2">
+<div class="card"><h2>⭐ Featured Live</h2><p class="desc">Home এর উপরে বড় কার্ড দেখাবে</p>
+<div class="toggle"><div><b>Show Featured</b><small>ON করলে Home এ দেখাবে</small></div><button class="sw" id="swFeat" onclick="this.classList.toggle('on')"></button></div>
+<label>Featured Channel Name</label><input id="featName" placeholder="Ex: T Sports HD">
+<label>Featured URL (m3u8)</label><input id="featUrl" placeholder="https://.../live.m3u8">
+<button class="btn btn-block" onclick="saveFeatured()">💾 Save Featured ☁️</button>
+</div>
+<div class="card"><h2>👀 Preview</h2><div class="preview"><div class="p-body"><b style="color:#fff" id="featPreview">FEATURED LIVE</b><br><span id="featPreview2">No featured set</span><br><br><span style="color:#FFC107">Watch Now →</span></div></div></div>
+</div>
+</div>
+
+<div class="tab" id="tab-settings">
+<div class="grid2">
+<div class="card"><h2>🔐 Security</h2><p class="desc">Admin Password + GitHub Token</p>
+<label>New Admin Password</label><input id="newPass" type="password" placeholder="New Password (min 4 char)">
+<button class="btn btn-block" onclick="changePass()">Change Password</button>
+<label style="margin-top:16px">GitHub Token Hide / Show</label>
+<button class="btn btn-block btn2" onclick="toggleTokenView()">👁️ Token দেখো / লুকাও</button>
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="logout()">🚪 Logout</button>
+</div>
+<div class="card"><h2>💾 Backup & Reset</h2><p class="desc">সব ডাটা ব্যাকআপ রাখো</p>
+<button class="btn btn-block btn2" onclick="exportData()">⬇ Export Backup (JSON)</button>
+<button class="btn btn-block btn2" style="margin-top:8px" onclick="document.getElementById('importFile').click()">⬆ Import Backup</button>
+<input type="file" id="importFile" accept=".json" hidden onchange="importData(event)">
+<button class="btn btn-block btn-red" style="margin-top:8px" onclick="resetAll()">🗑 Reset All Data</button>
+</div>
+</div>
+<div class="card"><h2>🔗 Quick Links</h2><div class="row"><button class="btn btn2" onclick="window.open('index.html','_blank')">🏠 Website</button><button class="btn btn2" onclick="window.open('player.html','_blank')">▶ Player</button><button class="btn btn2" onclick="window.open('https://github.com','_blank')">🐙 GitHub</button></div></div>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
 <script>
-const API = "https://YOUR-WORKER-SUBDOMAIN.workers.dev";
-const REPO = "rsbd80/RsLive-Go";
-let token = sessionStorage.getItem("rsg_admin_session") || "";
-let config = {}, notifications = [], matchIndex = {files:[]}, matches = [];
-const $ = id => document.getElementById(id);
-function toast(msg){const t=$("toast");t.textContent=msg;t.style.display="block";clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display="none",2800)}
-function setStatus(s){$("syncStatus").textContent=s}
-async function api(path, options={}) {
-  const headers={"content-type":"application/json",...(options.headers||{})};
-  if(token) headers.authorization="Bearer "+token;
-  const r=await fetch(API+path,{...options,headers});
-  const d=await r.json().catch(()=>({}));
-  if(!r.ok) throw new Error(d.error||"Request failed "+r.status);
-  return d;
+let GH={token:localStorage.getItem('rslive_gh_token')||'',owner:localStorage.getItem('rslive_gh_owner')||'rsbd80',repo:localStorage.getItem('rslive_gh_repo')||'RsLive-Go',branch:localStorage.getItem('rslive_gh_branch')||'main',path:localStorage.getItem('rslive_gh_path')||'data/config.json'};
+let CLOUD={siteName:'RsLive Go',tagline:'LIVE TV • BANGLADESH',telegram:'https://t.me/RsLiveGo',searchPh:'Search channels...',proxyUrl:'',notice:'',showNotice:false,featName:'',featUrl:'',showFeat:false,playlists:[],notis:[],matches:[],reports:[],eventsMode:true,tvMode:false,autoQuality:true,telePopup:true,themeColor:'#FFC107',logoUrl:'',aboutText:'',footerText:''};
+let FILE_SHA='';
+let matchFilter='all';
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';setTimeout(()=>t.style.display='none',3000)}
+function toggleSidebar(force){const s=document.getElementById('sidebar'),o=document.getElementById('overlay');const open=force!==undefined?force:!s.classList.contains('open');s.classList.toggle('open',open);o.classList.toggle('show',open)}
+function showTab(id,btn){
+  document.querySelectorAll('.tab').forEach(e=>e.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  if(btn) btn.classList.add('active');
+  document.querySelector(`.nav-btn[data-tab="${id}"]`)?.classList.add('active');
+  document.getElementById('topSub').textContent={dashboard:'সবকিছু এক জায়গা থেকে কন্ট্রোল করো • GitHub Cloud',general:'Website Name / Telegram / Modes',appearance:'Theme / Logo / About',playlist:'Playlist Add / Edit / Delete',match:'Match Add / Edit / Live / Upcoming',notice:'Notice Bar ON/OFF',noti:'Notification পাঠাও',reports:'User Reports - Broken Link',featured:'Featured Live Card',github:'GitHub Token / Repo Connection',settings:'Security / Backup / Reset'}[id]||'';
+  toggleSidebar(false); window.scrollTo({top:0,behavior:'smooth'});
 }
-async function login(){
-  try{const d=await api("/login",{method:"POST",body:JSON.stringify({password:$("password").value})});token=d.token;sessionStorage.setItem("rsg_admin_session",token);$("login").classList.add("hidden");$("app").style.display="block";await loadAll()}
-  catch(e){toast(e.message)}
+function doLogin(){if(document.getElementById('passInput').value===(localStorage.getItem('rslive_admin_pass')||'rslive123')){sessionStorage.setItem('rslive_admin','1');document.getElementById('login').style.display='none';if(GH.token) loadFromGitHub();else fillUI();}else toast('❌ Wrong Password')}
+if(sessionStorage.getItem('rslive_admin')==='1') document.getElementById('login').style.display='none';
+function logout(){sessionStorage.removeItem('rslive_admin');location.reload()}
+function changePass(){const p=document.getElementById('newPass').value.trim();if(p.length<4) return toast('Password কমপক্ষে ৪ অক্ষর');localStorage.setItem('rslive_admin_pass',p);toast('Password Changed ✅')}
+function toggleTokenView(){const el=document.getElementById('ghToken');el.type=el.type==='password'?'text':'password'}
+function toB64(s){return btoa(unescape(encodeURIComponent(s)))} function fromB64(b){return decodeURIComponent(escape(atob(b)))}
+function fillKeysUI(){document.getElementById('ghToken').value=GH.token;document.getElementById('ghOwner').value=GH.owner;document.getElementById('ghRepo').value=GH.repo;document.getElementById('ghBranch').value=GH.branch;document.getElementById('ghPath').value=GH.path;}
+fillKeysUI();
+function saveKeys(){GH.token=document.getElementById('ghToken').value.trim();GH.owner=document.getElementById('ghOwner').value.trim()||'rsbd80';GH.repo=document.getElementById('ghRepo').value.trim()||'RsLive-Go';GH.branch=document.getElementById('ghBranch').value.trim()||'main';GH.path=document.getElementById('ghPath').value.trim()||'data/config.json';if(!GH.token||!GH.owner||!GH.repo) return toast('Token + Owner + Repo দাও');localStorage.setItem('rslive_gh_token',GH.token);localStorage.setItem('rslive_gh_owner',GH.owner);localStorage.setItem('rslive_gh_repo',GH.repo);localStorage.setItem('rslive_gh_branch',GH.branch);localStorage.setItem('rslive_gh_path',GH.path);toast('Keys Saved ✅');loadFromGitHub();}
+async function loadFromGitHub(){if(!GH.token) return;document.getElementById('syncBar').style.display='block';document.getElementById('syncBar').textContent='☁️ GitHub থেকে লোড হচ্ছে...';try{const url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}?ref=${GH.branch}`;const r=await fetch(url,{headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json'}});if(!r.ok) throw new Error('GitHub Load Failed '+r.status);const j=await r.json();FILE_SHA=j.sha;CLOUD={...CLOUD,...JSON.parse(fromB64(j.content.replace(/\n/g,'')))};if(!CLOUD.reports) CLOUD.reports=[];fillUI();toast('GitHub Loaded ✅');}catch(e){toast('❌ '+e.message)}document.getElementById('syncBar').style.display='none';}
+async function pushToGitHub(msg){if(!GH.token) return toast('আগে GitHub Keys দাও');document.getElementById('syncBar').style.display='block';document.getElementById('syncBar').textContent='☁️ GitHub এ আপলোড হচ্ছে - সবার ফোনে যাচ্ছে...';try{if(!FILE_SHA) await loadFromGitHub();const url=`https://api.github.com/repos/${GH.owner}/${GH.repo}/contents/${GH.path}`;const body={message:msg||'Update RsLive Go Admin',content:toB64(JSON.stringify(CLOUD,null,2)),branch:GH.branch,sha:FILE_SHA};const r=await fetch(url,{method:'PUT',headers:{'Authorization':'Bearer '+GH.token,'Accept':'application/vnd.github.v3+json','Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok) throw new Error(j.message||'Push Failed');FILE_SHA=j.content.sha;toast('✅ Published! সবার ফোনে আপডেট হবে');}catch(e){toast('❌ '+e.message)}document.getElementById('syncBar').style.display='none';}
+function fillUI(){
+  document.getElementById('siteName').value=CLOUD.siteName||'';document.getElementById('tagline').value=CLOUD.tagline||'';document.getElementById('telegram').value=CLOUD.telegram||'';document.getElementById('searchPh').value=CLOUD.searchPh||'';document.getElementById('proxyUrl').value=CLOUD.proxyUrl||'';
+  document.getElementById('featName').value=CLOUD.featName||'';document.getElementById('featUrl').value=CLOUD.featUrl||'';
+  document.getElementById('noticeText').value=CLOUD.notice||'';document.getElementById('logoUrl').value=CLOUD.logoUrl||'';document.getElementById('aboutText').value=CLOUD.aboutText||'';document.getElementById('footerText').value=CLOUD.footerText||'';document.getElementById('customColor').value=CLOUD.themeColor||'#FFC107';
+  document.getElementById('swFeat').classList.toggle('on',!!CLOUD.showFeat);document.getElementById('swNotice').classList.toggle('on',!!CLOUD.showNotice);document.getElementById('swEvents').classList.toggle('on',CLOUD.eventsMode!==false);document.getElementById('swTv').classList.toggle('on',!!CLOUD.tvMode);document.getElementById('swAutoQ').classList.toggle('on',CLOUD.autoQuality!==false);document.getElementById('swTelePop').classList.toggle('on',CLOUD.telePopup!==false);
+  document.getElementById('previewName').innerHTML=(CLOUD.siteName||'RsLive Go').replace(' Go',' <i>Go</i>');document.getElementById('previewTag').textContent=CLOUD.tagline||'';
+  document.getElementById('noticePreview').textContent=CLOUD.showNotice&&CLOUD.notice?CLOUD.notice:'Notice OFF - কিছু দেখাবে না';
+  document.getElementById('featPreview2').textContent=CLOUD.featName||'No featured set';
+  document.getElementById('stPl').textContent=(CLOUD.playlists||[]).length;document.getElementById('stMatch').textContent=(CLOUD.matches||[]).length;document.getElementById('stNoti').textContent=(CLOUD.notis||[]).length;document.getElementById('stNotice').textContent=CLOUD.showNotice?'ON':'OFF';document.getElementById('stNoticeSub').textContent=CLOUD.showNotice?'Visible to all':'Hidden';
+  document.getElementById('badgePl').textContent=(CLOUD.playlists||[]).length;document.getElementById('badgeMatch').textContent=(CLOUD.matches||[]).length;document.getElementById('badgeNoti').textContent=(CLOUD.notis||[]).length;document.getElementById('badgeReport').textContent=(CLOUD.reports||[]).length;document.getElementById('reportCount').textContent=(CLOUD.reports||[]).length;
+  document.getElementById('plCount').textContent=(CLOUD.playlists||[]).length;document.getElementById('matchCount').textContent=(CLOUD.matches||[]).length;
+  renderPl();renderNoti();renderMatch();renderRecent();renderReports();
 }
-function logout(){token="";sessionStorage.removeItem("rsg_admin_session");location.reload()}
-function showTab(name){document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));$("tab-"+name).classList.add("active");document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x.dataset.tab===name));$("pageTitle").textContent=({dashboard:"Dashboard",website:"Website Settings",playlists:"Playlists",matches:"Matches",notifications:"Notifications",security:"Security"})[name];window.scrollTo({top:0,behavior:"smooth"})}
-document.querySelectorAll("[data-tab]").forEach(b=>b.addEventListener("click",()=>showTab(b.dataset.tab)));
-async function readFile(path){const d=await api("/api/file?path="+encodeURIComponent(path));if(!d.exists)return null;try{return JSON.parse(d.content)}catch{throw new Error(path+" contains invalid JSON")}}
-async function writeFile(path,obj,message){await api("/api/file",{method:"PUT",body:JSON.stringify({path,content:JSON.stringify(obj,null,2),message})})}
-async function deleteFile(path){await api("/api/file",{method:"DELETE",body:JSON.stringify({path,message:"Delete "+path})})}
-async function loadAll(){
-  setStatus("Loading…");
-  try{
-    config=await readFile("data/config.json")||{};
-    const n=await readFile("data/notifications.json");notifications=Array.isArray(n?.notifications)?n.notifications:[];
-    matchIndex=await readFile("data/matches/index.json")||{files:[]};if(!Array.isArray(matchIndex.files))matchIndex.files=[];
-    matches=[];
-    for(const file of matchIndex.files){if(!/^[\w-]+\.json$/.test(file))continue;try{const obj=await readFile("data/matches/"+file);const arr=Array.isArray(obj?.matches)?obj.matches:obj?.match?[...(Array.isArray(obj.match)?obj.match:[obj.match])]:obj?.name?[obj]:[];arr.forEach((m,i)=>matches.push({match:m,path:"data/matches/"+file,slot:i}))}catch(e){console.warn(e)}}
-    fillConfig();renderLists();updateStats();$("systemInfo").textContent="Connected: "+REPO+" • main branch • "+matches.length+" matches loaded.";
-    setStatus("Connected");toast("GitHub data loaded");
-  }catch(e){setStatus("Error");toast(e.message)}
+function renderRecent(){
+  const w=document.getElementById('recentList');w.innerHTML='';
+  const items=[...(CLOUD.matches||[]).map((m,i)=>({type:'match',idx:i,t:'🏏 Match',s:m.teamA+' vs '+m.teamB})),...(CLOUD.notis||[]).map((n,i)=>({type:'noti',idx:i,t:'🔔 Noti',s:n.title}))].reverse();
+  if(!items.length) w.innerHTML='<div class="empty">No activity yet - Match বা Notification পাঠাও</div>';
+  else items.forEach(it=>{
+    const d=document.createElement('div');d.className='item';
+    d.innerHTML=`<b>${it.t}</b><small>${it.s}</small><button class="edit" onclick="${it.type==='match'?`startEditMatch(${it.idx});showTab('match',document.querySelector('[data-tab=match]'))`:`showTab('noti',document.querySelector('[data-tab=noti]'))`}">Edit</button><button class="del" onclick="${it.type==='match'?`delMatch(${it.idx})`:`delNoti(${it.idx})`}">🗑️ Delete</button>`;
+    w.appendChild(d);
+  });
+  const rd=document.getElementById('recentDesc'); if(rd) rd.textContent='সব Match / Notification - এখান থেকেই Edit / Delete করতে পারবা • Total: '+(CLOUD.matches||[]).length+' Match';
 }
-function fillConfig(){
-  $("siteName").value=config.siteName||"RsLive Go";$("tagline").value=config.tagline||"LIVE TV • BANGLADESH";$("telegram").value=config.telegram||"https://t.me/RsLiveGo";$("searchPh").value=config.searchPh||"Search channels...";$("proxyUrl").value=config.proxyUrl||"";$("themeColor").value=config.themeColor||"#FFC107";
-  $("notice").value=config.notice||"";$("showNotice").value=String(!!config.showNotice);$("showFeat").value=String(!!config.showFeat);$("featName").value=config.featName||"";$("featUrl").value=config.featUrl||"";
-}
-function updateStats(){$("matchStat").textContent=matches.length;$("playlistStat").textContent=(config.playlists||[]).length;$("notiStat").textContent=notifications.length;$("matchCount").textContent=matches.length}
-async function saveConfig(){
-  Object.assign(config,{siteName:$("siteName").value.trim(),tagline:$("tagline").value.trim(),telegram:$("telegram").value.trim(),searchPh:$("searchPh").value.trim(),proxyUrl:$("proxyUrl").value.trim(),themeColor:$("themeColor").value.trim()});
-  await writeFile("data/config.json",config,"Update RsLive Go website settings");toast("Settings published");await loadAll();
-}
-async function saveNotice(){
-  Object.assign(config,{notice:$("notice").value.trim(),showNotice:$("showNotice").value==="true",showFeat:$("showFeat").value==="true",featName:$("featName").value.trim(),featUrl:$("featUrl").value.trim()});
-  await writeFile("data/config.json",config,"Update notice and featured live");toast("Notice published");await loadAll();
-}
+function pickColor(el,c){document.querySelectorAll('.color-opt').forEach(x=>x.classList.remove('sel'));el.classList.add('sel');document.getElementById('customColor').value=c;CLOUD.themeColor=c;}
+async function saveGeneral(){CLOUD.siteName=document.getElementById('siteName').value.trim();CLOUD.tagline=document.getElementById('tagline').value.trim();CLOUD.telegram=document.getElementById('telegram').value.trim();CLOUD.searchPh=document.getElementById('searchPh').value.trim();CLOUD.proxyUrl=document.getElementById('proxyUrl').value.trim();await pushToGitHub('Update general');fillUI();}
+async function saveModes(){CLOUD.eventsMode=document.getElementById('swEvents').classList.contains('on');CLOUD.tvMode=document.getElementById('swTv').classList.contains('on');CLOUD.autoQuality=document.getElementById('swAutoQ').classList.contains('on');CLOUD.telePopup=document.getElementById('swTelePop').classList.contains('on');await pushToGitHub('Update modes');fillUI();}
+async function saveAppearance(){CLOUD.themeColor=document.getElementById('customColor').value.trim()||'#FFC107';CLOUD.logoUrl=document.getElementById('logoUrl').value.trim();CLOUD.aboutText=document.getElementById('aboutText').value.trim();CLOUD.footerText=document.getElementById('footerText').value.trim();await pushToGitHub('Update appearance');fillUI();}
+async function saveFeatured(){CLOUD.featName=document.getElementById('featName').value.trim();CLOUD.featUrl=document.getElementById('featUrl').value.trim();CLOUD.showFeat=document.getElementById('swFeat').classList.contains('on');await pushToGitHub('Update featured');fillUI();}
+async function saveNotice(){CLOUD.notice=document.getElementById('noticeText').value.trim();CLOUD.showNotice=document.getElementById('swNotice').classList.contains('on');await pushToGitHub('Update notice');fillUI();}
+async function clearNotice(){document.getElementById('noticeText').value='';CLOUD.notice='';CLOUD.showNotice=false;await pushToGitHub('Clear notice');fillUI();}
+
+// --- PLAYLIST : Add / Edit / Delete (GitHub সহ) ---
+let editingPlIdx=null;
 async function addPlaylist(){
-  const name=$("plName").value.trim(),url=$("plUrl").value.trim();if(!name||!/^https?:\/\//i.test(url))return toast("Playlist name ও valid URL দিন");
-  config.playlists=Array.isArray(config.playlists)?config.playlists:[];if(config.playlists.some(p=>p.url===url))return toast("এই playlist আগে আছে");
-  config.playlists.push({name,url,useProxy:$("plProxy").value==="true"});await writeFile("data/config.json",config,"Add playlist "+name);$("plName").value="";$("plUrl").value="";await loadAll();toast("Playlist added");
-}
-async function removePlaylist(i){if(!confirm("Playlist delete করবেন?"))return;config.playlists.splice(i,1);await writeFile("data/config.json",config,"Delete playlist");await loadAll()}
-function renderLists(){
-  $("playlistList").innerHTML="";(config.playlists||[]).forEach((p,i)=>{const d=document.createElement("div");d.className="item";d.innerHTML=`<div class="info"><b></b><small></small></div><button class="btn danger small">Delete</button>`;d.querySelector("b").textContent=p.name;d.querySelector("small").textContent=p.url;d.querySelector("button").onclick=()=>removePlaylist(i);$("playlistList").append(d)});
-  $("matchList").innerHTML="";matches.forEach((x,i)=>{const m=x.match,d=document.createElement("div");d.className="item";d.innerHTML=`<div class="info"><b></b><small></small></div><button class="btn secondary small">Edit</button><button class="btn danger small">Delete</button>`;d.querySelector("b").textContent=m.name||`${m.teamA||""} vs ${m.teamB||""}`;d.querySelector("small").textContent=(m.matchType||m.category||"Match")+" • "+(m.status||"");d.querySelectorAll("button")[0].onclick=()=>editMatch(i);d.querySelectorAll("button")[1].onclick=()=>removeMatch(i);$("matchList").append(d)});
-  $("notiList").innerHTML="";notifications.slice().reverse().forEach((n,ri)=>{const i=notifications.length-1-ri,d=document.createElement("div");d.className="item";d.innerHTML=`<div class="info"><b></b><small></small></div><button class="btn danger small">Delete</button>`;d.querySelector("b").textContent=n.title;d.querySelector("small").textContent=n.message;d.querySelector("button").onclick=()=>removeNoti(i);$("notiList").append(d)});
-  if(!$("playlistList").children.length)$("playlistList").innerHTML='<p class="hint">No playlist yet</p>';if(!$("matchList").children.length)$("matchList").innerHTML='<p class="hint">No matches yet</p>';if(!$("notiList").children.length)$("notiList").innerHTML='<p class="hint">No notifications yet</p>';
-  updateStats();
-}
-function toISO(id){const v=$(id).value;if(!v)return "";return new Date(v).toISOString()}
-function fromISO(v){if(!v)return "";const d=new Date(v);if(!Number.isFinite(d.getTime()))return "";const local=new Date(d.getTime()-d.getTimezoneOffset()*60000);return local.toISOString().slice(0,16)}
-function clearMatchForm(){["editPath","teamA","teamB","logoA","logoB","matchType","startTime","endTime","streamUrl","extraStreams"].forEach(id=>$(id).value="");$("category").value="Cricket";$("matchStatus").value="upcoming";$("matchFormTitle").textContent="Add Match"}
-function editMatch(i){
-  const {match:m,path,slot}=matches[i];$("editPath").value=path+"#"+slot;$("teamA").value=m.teamA||"";$("teamB").value=m.teamB||"";$("logoA").value=m.teamALogo||"";$("logoB").value=m.teamBLogo||"";$("matchType").value=m.matchType||"";$("category").value=m.category||"Cricket";$("matchStatus").value=m.status||"upcoming";$("startTime").value=fromISO(m.startTime);$("endTime").value=fromISO(m.endTime);$("streamUrl").value=m.url||(m.streams?.[0]?.url||m.streams?.[0]?.stream_url||"");$("extraStreams").value=(m.streams||[]).slice(1).map(s=>s.url||s.stream_url||"").filter(Boolean).join("\n");$("matchFormTitle").textContent="Edit Match";showTab("matches");window.scrollTo({top:0,behavior:"smooth"});
-}
-function buildMatch(){
-  const a=$("teamA").value.trim(),b=$("teamB").value.trim(),main=$("streamUrl").value.trim();if(!a||!b)return toast("Team A ও Team B দিন"),null;
-  const urls=[main,...$("extraStreams").value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)].filter(Boolean);
-  if(urls.some(u=>!/^https?:\/\//i.test(u)))return toast("Stream URL অবশ্যই http/https হতে হবে"),null;
-  const streams=urls.map((url,i)=>({name:i===0?"Main":"Stream "+(i+1),url,enabled:true}));
-  const start=toISO("startTime"),end=toISO("endTime");
-  return {name:a+" vs "+b,teamA:a,teamB:b,teamALogo:$("logoA").value.trim(),teamBLogo:$("logoB").value.trim(),matchType:$("matchType").value.trim()||$("category").value.trim(),category:$("category").value.trim()||"Cricket",status:$("matchStatus").value,startTime:start,endTime:end,streams,url:main};
-}
-async function saveMatch(){
-  const m=buildMatch();if(!m)return;
-  const edit=$("editPath").value;
-  if(edit){
-    const [path,slotText]=edit.split("#"),slot=Number(slotText),old=await readFile(path);
-    let arr=Array.isArray(old?.matches)?old.matches:old?.match?[...(Array.isArray(old.match)?old.match:[old.match])]:old?.name?[old]:[];
-    if(!Number.isInteger(slot)||slot<0||slot>=arr.length)throw new Error("Edit target not found");
-    arr[slot]=m;await writeFile(path,{matches:arr},"Edit match "+m.name);
-  }else{
-    const slug="match-"+Date.now()+".json",path="data/matches/"+slug;
-    await writeFile(path,{matches:[m]},"Add match "+m.name);
-    matchIndex.files=Array.from(new Set([...(matchIndex.files||[]),slug]));
-    await writeFile("data/matches/index.json",matchIndex,"Update match index");
+  const n=document.getElementById('plName').value.trim(),u=document.getElementById('plUrl').value.trim();
+  if(!n||!u.startsWith('http')) return toast('Name + URL দাও');
+  CLOUD.playlists=CLOUD.playlists||[];
+  if(editingPlIdx!==null){
+    CLOUD.playlists[editingPlIdx]={name:n,url:u,useProxy:document.getElementById('plProxy').checked};
+    await pushToGitHub('Update playlist: '+n); cancelEditPl(); fillUI(); toast('Playlist Updated ✅'); return;
   }
-  clearMatchForm();await loadAll();toast("Match published");
+  if(CLOUD.playlists.some(x=>x.url===u)) return toast('এই Playlist আগেই আছে');
+  CLOUD.playlists.push({name:n,url:u,useProxy:document.getElementById('plProxy').checked});
+  document.getElementById('plName').value='';document.getElementById('plUrl').value='';
+  await pushToGitHub('Add playlist: '+n);fillUI();
 }
-async function removeMatch(i){
-  if(!confirm("এই ম্যাচটি delete করবেন?"))return;
-  const x=matches[i],obj=await readFile(x.path);let arr=Array.isArray(obj?.matches)?obj.matches:obj?.match?[...(Array.isArray(obj.match)?obj.match:[obj.match])]:obj?.name?[obj]:[];
-  arr.splice(x.slot,1);
-  if(arr.length)await writeFile(x.path,{matches:arr},"Remove match item");
-  else{await deleteFile(x.path);matchIndex.files=matchIndex.files.filter(f=>f!==x.path.split("/").pop());await writeFile("data/matches/index.json",matchIndex,"Remove match from index")}
-  await loadAll();toast("Match deleted");
+function startEditPl(i){
+  const p=CLOUD.playlists[i]; if(!p) return; editingPlIdx=i;
+  document.getElementById('plName').value=p.name||''; document.getElementById('plUrl').value=p.url||''; document.getElementById('plProxy').checked=!!p.useProxy;
+  document.getElementById('addPlBtn').textContent='✅ Update Playlist ☁️'; document.getElementById('cancelPlBtn').style.display='block';
+  document.getElementById('plFormTitle').textContent='Edit Mode: '+p.name+' - ঠিক করে Update চাপো';
+  showTab('playlist',document.querySelector('[data-tab=playlist]')); window.scrollTo({top:0,behavior:'smooth'}); toast('Edit Mode: '+p.name);
 }
-async function addNotification(){
-  const title=$("notiTitle").value.trim(),message=$("notiMessage").value.trim(),link=$("notiLink").value.trim();if(!title||!message)return toast("Title ও message দিন");
-  notifications.push({id:Date.now(),title,message,link,time:new Date().toLocaleString("en-GB",{timeZone:"Asia/Dhaka"})});
-  await writeFile("data/notifications.json",{notifications},"Publish notification");$("notiTitle").value=$("notiMessage").value=$("notiLink").value="";await loadAll();toast("Notification published");
+function cancelEditPl(){editingPlIdx=null;document.getElementById('plName').value='';document.getElementById('plUrl').value='';document.getElementById('addPlBtn').textContent='+ Add & Publish ☁️';document.getElementById('cancelPlBtn').style.display='none';document.getElementById('plFormTitle').textContent='M3U লিংক দিলেই সবার ফোনে চ্যানেল চলে যাবে • Edit করলে উপরে ডাটা আসবে';}
+async function delPl(i){if(!confirm('Delete this playlist?\n'+CLOUD.playlists[i].name))return;CLOUD.playlists.splice(i,1);await pushToGitHub('Delete playlist');fillUI();}
+function renderPl(){const w=document.getElementById('plList');w.innerHTML='';(CLOUD.playlists||[]).forEach((p,i)=>{const d=document.createElement('div');d.className='item';d.style.alignItems='flex-start';d.innerHTML=`<div style="flex:1;min-width:0"><b style="display:block">${p.name}</b><small style="display:block;margin-top:2px">${p.url}</small></div><button class="edit" onclick="startEditPl(${i})">✏️ Edit</button><button class="del" onclick="delPl(${i})">Delete</button>`;w.appendChild(d);});if(!CLOUD.playlists?.length) w.innerHTML='<div class="empty">No playlist yet</div>';}
+
+async function sendNoti(){const t=document.getElementById('notiTitle').value.trim(),m=document.getElementById('notiMsg').value.trim(),l=document.getElementById('notiLink').value.trim();if(!t||!m) return toast('Title + Message দাও');CLOUD.notis=CLOUD.notis||[];CLOUD.notis.push({id:Date.now(),title:t,message:m,link:l,time:new Date().toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit'})});document.getElementById('notiTitle').value='';document.getElementById('notiMsg').value='';document.getElementById('notiLink').value='';await pushToGitHub('Send notification: '+t);fillUI();}
+async function delNoti(i){CLOUD.notis.splice(i,1);await pushToGitHub('Delete notification');fillUI();}
+function renderNoti(){const w=document.getElementById('notiList');w.innerHTML='';(CLOUD.notis||[]).slice().reverse().forEach((n,ri)=>{const idx=CLOUD.notis.length-1-ri;const d=document.createElement('div');d.className='item';d.innerHTML=`<b>${n.title}</b><small>${n.message.slice(0,80)}</small><button class="del" onclick="delNoti(${idx})">Delete</button>`;w.appendChild(d);});if(!CLOUD.notis?.length) w.innerHTML='<div class="empty">No notification</div>';}
+
+// --- MATCH : Add / Edit / Delete / Live / Upcoming ---
+function toISO(v){ if(!v) return ''; try{ const d=new Date(v); if(isNaN(d.getTime())) return ''; return d.toISOString(); }catch(e){ return ''; } }
+function fmtAdminTime(iso){ if(!iso) return ''; try{ return new Date(iso).toLocaleString('en-GB',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true}); }catch(e){ return iso; } }
+function getMatchStatus(m){ const now=Date.now(); const s=Date.parse(m.startTime||m.start||''); const e=Date.parse(m.endTime||m.end||''); if(Number.isFinite(e)&&e>0&&now>=e) return 'expired'; if(Number.isFinite(s)&&s>0&&now<s) return 'upcoming'; return 'live'; }
+function toLocalInput(iso){ if(!iso) return ''; const d=new Date(iso); if(isNaN(d)) return ''; return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16); }
+let editingMatchIdx=null;
+function setMatchFilter(f,btn){matchFilter=f; document.querySelectorAll('.filter-row button').forEach(b=>b.classList.remove('on')); if(btn) btn.classList.add('on'); renderMatch();}
+function normalizeServers(m){ if(Array.isArray(m.streams)&&m.streams.length) return m.streams.map((s,i)=>({name:s.name||s.label||('Server '+(i+1)),stream_url:s.stream_url||s.url||''})).filter(s=>s.stream_url); if(m.url) return [{name:'Server 1',stream_url:m.url}]; return [{name:'Server 1',stream_url:''}]; }
+function renderServerRows(servers){ const box=document.getElementById('serverBox'); box.innerHTML=''; servers.forEach((s,i)=>{ const row=document.createElement('div'); row.className='server-row'; row.innerHTML=`<input class="sname" placeholder="Server ${i+1}" value="${(s.name||'').replace(/"/g,'&quot;')}"><input class="surl" placeholder="https://.../live.m3u8" value="${(s.stream_url||'').replace(/"/g,'&quot;')}"><button type="button" class="sdel" onclick="this.parentElement.remove();renumberServers()">✕</button>`; box.appendChild(row); }); }
+function renumberServers(){ document.querySelectorAll('#serverBox .server-row').forEach((r,i)=>{ r.querySelector('.sname').placeholder='Server '+(i+1); }); }
+function addServerRow(){ const box=document.getElementById('serverBox'); const i=box.querySelectorAll('.server-row').length; const row=document.createElement('div'); row.className='server-row'; row.innerHTML=`<input class="sname" placeholder="Server ${i+1}" value="Server ${i+1}"><input class="surl" placeholder="https://.../live.m3u8"><button type="button" class="sdel" onclick="this.parentElement.remove();renumberServers()">✕</button>`; box.appendChild(row); }
+function getServersFromForm(){ const rows=[...document.querySelectorAll('#serverBox .server-row')]; const list=rows.map((r,i)=>({name:r.querySelector('.sname').value.trim()||('Server '+(i+1)),stream_url:r.querySelector('.surl').value.trim()})).filter(s=>s.stream_url); return list; }
+function quickAddToday(){ const t=new Date(); t.setHours(16,0,0,0); document.getElementById('mStart').value=toLocalInput(t.toISOString()); document.getElementById('mEnd').value=toLocalInput(new Date(t.getTime()+8*3600000).toISOString()); toast('Today 4 PM সেট হইছে'); }
+function quickAddTomorrow(){ const t=new Date(); t.setDate(t.getDate()+1); t.setHours(16,0,0,0); document.getElementById('mStart').value=toLocalInput(t.toISOString()); document.getElementById('mEnd').value=toLocalInput(new Date(t.getTime()+8*3600000).toISOString()); toast('Tomorrow 4 PM সেট হইছে'); }
+function startEditMatch(i){
+  const m=CLOUD.matches[i]; if(!m) return; editingMatchIdx=i;
+  document.getElementById('mTeamA').value=m.teamA||''; document.getElementById('mTeamB').value=m.teamB||''; document.getElementById('mLogoA').value=m.teamALogo||''; document.getElementById('mLogoB').value=m.teamBLogo||''; document.getElementById('mType').value=m.matchType||''; document.getElementById('mStart').value=toLocalInput(m.startTime||m.start); document.getElementById('mEnd').value=toLocalInput(m.endTime||m.end);
+  renderServerRows(normalizeServers(m));
+  document.getElementById('addMatchBtn').textContent='✅ Update Match ☁️'; document.getElementById('cancelEditBtn').style.display='block'; document.getElementById('matchFormTitle').textContent='Edit Mode: '+m.name+' - Live / Upcoming যাই হোক, ঠিক করে Update চাপো';
+  showTab('match',document.querySelector('[data-tab=match]')); window.scrollTo({top:0,behavior:'smooth'}); toast('Edit Mode: '+m.name);
 }
-async function removeNoti(i){if(!confirm("Notification delete করবেন?"))return;notifications.splice(i,1);await writeFile("data/notifications.json",{notifications},"Delete notification");await loadAll()}
-$("loginBtn").onclick=login;$("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
-$("logoutBtn").onclick=$("logoutBtn2").onclick=logout;$("refreshBtn").onclick=loadAll;$("saveConfig").onclick=()=>saveConfig().catch(e=>toast(e.message));$("saveNotice").onclick=()=>saveNotice().catch(e=>toast(e.message));$("addPlaylist").onclick=()=>addPlaylist().catch(e=>toast(e.message));$("saveMatch").onclick=()=>saveMatch().catch(e=>toast(e.message));$("resetMatch").onclick=clearMatchForm;$("sendNoti").onclick=()=>addNotification().catch(e=>toast(e.message));
-if(token){$("login").classList.add("hidden");$("app").style.display="block";loadAll().catch(e=>toast(e.message))}
-</script></body></html>
+function cancelEditMatch(){ editingMatchIdx=null; document.getElementById('addMatchBtn').textContent='+ Add Match to All ☁️'; document.getElementById('cancelEditBtn').style.display='none'; document.getElementById('matchFormTitle').textContent='নতুন Match দিলে সবার Events ট্যাবে দেখাবে • Live / Upcoming যেকোনো ম্যাচ Edit করা যাবে'; ['mTeamA','mTeamB','mLogoA','mLogoB','mType','mStart','mEnd'].forEach(id=>document.getElementById(id).value=''); renderServerRows([{name:'Server 1',stream_url:''}]); }
+async function duplicateMatch(i){ const m=JSON.parse(JSON.stringify(CLOUD.matches[i])); m.name=m.name+' (Copy)'; CLOUD.matches.push(m); await pushToGitHub('Duplicate match'); fillUI(); toast('Copy হইছে, Edit করো'); }
+async function makeLiveNow(i){ const now=new Date(); CLOUD.matches[i].startTime=CLOUD.matches[i].start=now.toISOString(); CLOUD.matches[i].endTime=CLOUD.matches[i].end=new Date(now.getTime()+8*3600000).toISOString(); await pushToGitHub('Make live'); fillUI(); toast('🔴 এখন LIVE'); }
+async function extendMatch(i){ const e=new Date(CLOUD.matches[i].endTime||CLOUD.matches[i].end); e.setHours(e.getHours()+2); CLOUD.matches[i].endTime=CLOUD.matches[i].end=e.toISOString(); await pushToGitHub('Extend +2H'); fillUI(); toast('+2 Hours বাড়ছে'); }
+async function addMatch(){
+  const teamA=document.getElementById('mTeamA').value.trim(); const teamB=document.getElementById('mTeamB').value.trim(); const startRaw=document.getElementById('mStart').value; const endRaw=document.getElementById('mEnd').value;
+  const servers=getServersFromForm();
+  if(!teamA||!teamB) return toast('Team A/B দাও'); if(!startRaw) return toast('Start Time দাও'); if(!servers.length) return toast('কমপক্ষে ১টা Server Link দাও');
+  const startISO=toISO(startRaw); let endISO=toISO(endRaw); if(!endISO){ endISO=new Date(new Date(startRaw).getTime()+2*60*60*1000).toISOString(); }
+  if(Date.parse(endISO)<=Date.parse(startISO)) return toast('End Time Start এর পরে হতে হবে');
+  const data={name:teamA+' vs '+teamB,teamA:teamA,teamALogo:document.getElementById('mLogoA').value.trim(),teamB:teamB,teamBLogo:document.getElementById('mLogoB').value.trim(),matchType:document.getElementById('mType').value.trim()||'Cricket',startTime:startISO,endTime:endISO,start:startISO,end:endISO,url:servers[0].stream_url,streams:servers};
+  CLOUD.matches=CLOUD.matches||[];
+  if(editingMatchIdx!==null){ CLOUD.matches[editingMatchIdx]={...CLOUD.matches[editingMatchIdx],...data}; } else { CLOUD.matches.push(data); }
+  cancelEditMatch(); await pushToGitHub('Add/Update match: '+data.name); fillUI(); toast('Match Published ✅ '+servers.length+' Server');
+}
+async function delMatch(i){if(!confirm('Delete?\n'+CLOUD.matches[i].name))return;CLOUD.matches.splice(i,1);await pushToGitHub('Delete match');fillUI();}
+function renderMatch(){
+  const w=document.getElementById('matchList');w.innerHTML='';
+  const q=(document.getElementById('matchSearch')?.value||'').toLowerCase();
+  (CLOUD.matches||[]).forEach((m,i)=>{
+    if(q && !m.name.toLowerCase().includes(q)) return;
+    const st=getMatchStatus(m); if(matchFilter!=='all' && st!==matchFilter) return;
+    const badge=st==='live'?'<span class="match-badge live">● LIVE</span>':st==='upcoming'?'<span class="match-badge upcoming">UPCOMING</span>':'<span class="match-badge expired">EXPIRED</span>';
+    const srv=normalizeServers(m).length;
+    const d=document.createElement('div'); d.className='item';
+    d.innerHTML=`${m.teamALogo?`<img class="thumb" src="${m.teamALogo}">`:''}<b>${m.teamA} vs ${m.teamB}</b><small>${m.matchType||''} • ${fmtAdminTime(m.startTime||m.start)} - ${fmtAdminTime(m.endTime||m.end)} • 📡 ${srv} Server</small>${badge}<div style="display:flex;gap:6px;width:100%;flex-wrap:wrap"><button class="edit" style="flex:1" onclick="startEditMatch(${i})">✏️ Edit</button><button style="flex:1;background:#34343C;color:#fff" onclick="duplicateMatch(${i})">📋 Copy</button><button style="flex:1;background:#3a1a1a;color:#ff8fa0" onclick="makeLiveNow(${i})">🔴 Live</button><button style="flex:1;background:#1e3a5f;color:#6db3ff" onclick="extendMatch(${i})">+2H</button><button class="del" style="flex:1" onclick="delMatch(${i})">🗑️</button></div>`;
+    w.appendChild(d);
+  });
+  if(!w.innerHTML) w.innerHTML='<div class="empty">No match yet - এই ফিল্টারে কোনো ম্যাচ নাই</div>';
+}
+function renderReports(){const w=document.getElementById('reportList');if(!w) return;w.innerHTML='';(CLOUD.reports||[]).slice().reverse().forEach((r,ri)=>{const idx=CLOUD.reports.length-1-ri;const d=document.createElement('div');d.className='item';d.innerHTML=`<b>${r.channel||r.title||'Report'}</b><small>${(r.reason||r.message||'')+' • '+(r.time||'')}</small><button class="del" onclick="delReport(${idx})">Done</button>`;w.appendChild(d);});if(!CLOUD.reports?.length) w.innerHTML='<div class="empty">কোনো Report নাই ✅ সব ঠিক আছে</div>';}
+async function delReport(i){CLOUD.reports.splice(i,1);await pushToGitHub('Resolve report');fillUI();}
+async function clearReports(){if(!confirm('সব Report মুছে ফেলবো?')) return;CLOUD.reports=[];await pushToGitHub('Clear reports');fillUI();}
+function exportData(){const blob=new Blob([JSON.stringify(CLOUD,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='rslive-backup-'+Date.now()+'.json';a.click();toast('Backup Downloaded ✅');}
+function importData(e){const f=e.target.files[0];if(!f) return;const r=new FileReader();r.onload=async()=>{try{CLOUD={...CLOUD,...JSON.parse(r.result)};await pushToGitHub('Import backup');fillUI();toast('Backup Restored ✅');}catch(err){toast('Invalid Backup')}};r.readAsText(f);}
+async function resetAll(){if(!confirm('সব ডাটা ডিলিট হবে! Sure?')) return;CLOUD={siteName:'RsLive Go',tagline:'LIVE TV • BANGLADESH',telegram:'https://t.me/RsLiveGo',searchPh:'Search channels...',proxyUrl:'',notice:'',showNotice:false,featName:'',featUrl:'',showFeat:false,playlists:[],notis:[],matches:[],reports:[],eventsMode:true,tvMode:false,autoQuality:true,telePopup:true,themeColor:'#FFC107',logoUrl:'',aboutText:'',footerText:''};await pushToGitHub('Reset all');fillUI();toast('Reset Done');}
+document.getElementById('noticeText')?.addEventListener('input',e=>{document.getElementById('noticePreview').textContent=e.target.value||'Notice OFF';});
+document.getElementById('siteName')?.addEventListener('input',e=>{document.getElementById('previewName').innerHTML=e.target.value.replace(' Go',' <i>Go</i>');});
+document.getElementById('tagline')?.addEventListener('input',e=>{document.getElementById('previewTag').textContent=e.target.value;});
+renderServerRows([{name:'Server 1',stream_url:''}]);
+if(sessionStorage.getItem('rslive_admin')==='1'){if(GH.token) loadFromGitHub();else fillUI();}else fillUI();
+</script>
+</body>
+</html>
