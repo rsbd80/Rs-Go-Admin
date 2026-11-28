@@ -1,0 +1,9 @@
+name = "rslivego-admin-api"
+main = "worker.js"
+compatibility_date = "2026-11-28"
+
+[vars]
+GITHUB_OWNER = "rsbd80"
+GITHUB_REPO = "RsLive-Go"
+GITHUB_BRANCH = "main"
+ALLOWED_ORIGIN = "https://rslivego.pages.dev"

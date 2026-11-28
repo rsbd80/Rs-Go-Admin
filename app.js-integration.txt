@@ -1,0 +1,41 @@
+APP.JS INTEGRATION — CONFIG REMOTE LOAD
+
+আপনার app.js-এ বর্তমানে প্রায় এই অংশ আছে:
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem('rslive_config')||'null')}catch(e){}
+if(!saved||!Array.isArray(saved.playlists))saved=null;
+const CFG={...DEFAULT,...(saved||{})};
+
+এটি data/config.json পড়ে না। Public site-এ Admin-এর Settings দেখাতে নিচের ছোট পরিবর্তন করুন:
+
+1) উপরের তিনটি লাইন replace করে এই অংশ দিন:
+
+let saved=null;try{saved=JSON.parse(localStorage.getItem('rslive_config')||'null')}catch(e){}
+if(!saved||!Array.isArray(saved.playlists))saved=null;
+const CFG={...DEFAULT,...(saved||{})};
+
+async function refreshRemoteConfig(){
+  try{
+    const r=await fetch('/data/config.json?t='+Date.now(),{cache:'no-store'});
+    if(!r.ok)return;
+    const remote=await r.json();
+    if(!remote||typeof remote!=='object')return;
+    Object.assign(CFG,remote);
+    try{
+      const tag=document.getElementById('taglineEl');if(tag)tag.textContent=CFG.tagline||DEFAULT.tagline;
+      const search=document.getElementById('search');if(search)search.placeholder=CFG.searchPh||DEFAULT.searchPh;
+      const tele=document.getElementById('teleBtn');if(tele)tele.href=CFG.telegram||DEFAULT.telegram;
+      const notice=document.getElementById('noticeBar');
+      if(notice){notice.textContent=CFG.notice||'';notice.style.display=CFG.showNotice&&CFG.notice?'block':'none'}
+      const feat=document.getElementById('featured');
+      if(feat){feat.style.display=CFG.showFeat&&CFG.featName?'block':'none';const name=document.getElementById('featName');if(name)name.textContent=CFG.featName||''}
+    }catch(e){}
+    // Re-load playlists using the newly published config.
+    if(typeof loadAll==='function')await loadAll();
+  }catch(e){console.warn('Remote config unavailable',e)}
+}
+setTimeout(refreshRemoteConfig,0);
+
+2) নোট: app.js-এ loadAll() function পরে declare করা হলেও function declaration hoisted হওয়ায় এটি কাজ করবে।
+3) যদি remote config fetch-এর পর playlist দুবার load হওয়া দেখা যায়, তাহলে setTimeout(refreshRemoteConfig,0) লাইনটি বদলে setTimeout(refreshRemoteConfig,1200) করুন।
+4) eventsMode / tvMode flags বর্তমানে app.js-এ localStorage থেকে নেওয়া হয়। Admin-এর global modes-ও সবাইকে প্রয়োগ করতে চাইলে আলাদা patch দরকার; এই build config/notice/featured/playlist fields sync করে।
